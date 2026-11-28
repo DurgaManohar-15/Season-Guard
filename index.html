@@ -1,172 +1,282 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Season Guard - Home</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to right, #e0f7fa, #fff);
-            color: #333;
-        }
-
-        /* Header Styles */
-        .header {
-            background-color: #009688;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 2.5em;
-        }
-
-        /* Navigation Bar Styles */
-        .navbar {
-            background-color: #4caf50;
-            padding: 10px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .navbar li {
-            margin: 0 15px;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.1em;
-            transition: color 0.3s;
-        }
-
-        .navbar a:hover {
-            color: #81c784;
-        }
-
-        /* Main Content Styles */
-        main {
-            padding: 20px;
-        }
-
-        /* Welcome Section */
-        .welcome-section {
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .welcome-section h2 {
-            font-size: 2em;
-            color: #00796b;
-        }
-
-        .welcome-section p {
-            font-size: 1.2em;
-        }
-
-        /* Call to Action Button */
-        .cta-button {
-            background-color: #4caf50;
-            color: white;
-            border: none;
-            padding: 10px 20px;
-            font-size: 1.2em;
-            cursor: pointer;
-            border-radius: 5px;
-            transition: background-color 0.3s, transform 0.2s;
-        }
-
-        .cta-button:hover {
-            background-color: #388e3c;
-            transform: scale(1.05);
-        }
-
-        /* Info Cards Styles */
-        .info-cards {
-            display: flex;
-            justify-content: center;
-            gap: 20px;
-            margin: 20px 0;
-        }
-
-        .card {
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            text-align: center;
-            transition: transform 0.3s, box-shadow 0.3s;
-            width: 200px;
-        }
-
-        .card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .card h3 {
-            color: #009688;
-        }
-
-        /* Footer Styles */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #009688;
-            color: white;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Season Guard — Seasonal Disease Prevention & AI Health Guide</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
+
 <body>
-    <header class="header">
-        <h1>Season Guard</h1>
-        <p>Protect Yourself from Seasonal Diseases</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-<nav class="navbar">
-    <ul>
-        <li><a href="index.html"></a></li>
-        <li><a href="about.html">About Us</a></li>
-        <li><a href="contact.html">Contact Us</a></li>
-        <li><a href="newsfeeds.html">Newsfeeds</a></li>
-        <li><a href="login.html">Logout</a></li>
-	
+  <header class="sg-hero">
+    <div class="sg-hero-inner">
+      <div
+        style="display:inline-flex;align-items:center;gap:0.4rem;background:rgba(255,255,255,0.18);padding:0.35rem 0.9rem;border-radius:999px;font-size:0.85rem;font-weight:600;margin-bottom:1rem;">
+        <span>🛡️</span>
+        <span id="heroSeasonPill">Seasonal Health Companion</span>
+      </div>
+      <h1>Protect Yourself Across Every Season</h1>
+      <p>Explore 27+ seasonal illnesses, run an instant symptom check, track daily prevention habits, and chat with the
+        Season Guard AI Health Agent.</p>
+      <div style="display:flex;gap:0.75rem;justify-content:center;flex-wrap:wrap;">
+        <a href="seasons.html" class="btn btn-secondary" style="background:#fff;color:#0f766e;border:none;">Explore All
+          Seasons</a>
+        <button class="btn btn-primary" style="background:rgba(15,23,42,0.35);border:1px solid rgba(255,255,255,0.35);"
+          onclick="window.openAIAgent()">🤖 Open AI Health Agent</button>
+      </div>
+    </div>
+  </header>
 
-    </ul>
-</nav>
+  <main class="sg-container">
+    <!-- Live Weather & Seasonal Risk Card -->
+    <section class="sg-card"
+      style="margin-bottom:2rem;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:1.25rem;">
+      <div style="flex:1;min-width:260px;">
+        <div style="display:flex;align-items:center;gap:0.5rem;margin-bottom:0.35rem;">
+          <span class="badge badge-neutral" id="weatherSeasonBadge">Detecting Season...</span>
+          <span id="weatherTempBadge" class="badge badge-low" style="display:none;"></span>
+        </div>
+        <h2 style="font-size:1.35rem;" id="weatherTitle">Seasonal Risk Overview</h2>
+        <p style="color:var(--text-secondary);font-size:0.94rem;margin-top:0.25rem;" id="weatherSummary">
+          Check your local weather to tailor seasonal health alerts, or browse Winter, Summer, and Rainy guides below.
+        </p>
+      </div>
+      <div style="display:flex;gap:0.6rem;flex-wrap:wrap;">
+        <button class="btn btn-primary btn-sm" id="checkWeatherBtn">📍 Check Local Weather Risk</button>
+        <a href="newsfeeds.html" class="btn btn-secondary btn-sm">📰 View Advisories</a>
+      </div>
+    </section>
 
+    <!-- Season Quick Cards -->
+    <section style="margin-bottom:2.5rem;">
+      <div class="section-header">
+        <div>
+          <h2>Seasonal Health Guides</h2>
+          <p>Jump directly into curated disease guides, medications, and preparedness kits.</p>
+        </div>
+        <a href="seasons.html" class="btn btn-secondary btn-sm">View All 27 Conditions →</a>
+      </div>
+      <div class="sg-grid sg-grid-3" id="seasonOverviewCards"></div>
+    </section>
 
+    <!-- Interactive Symptom Checker & Daily Prevention Checklist -->
+    <section class="sg-grid sg-grid-2" style="margin-bottom:2.5rem;">
+      <!-- Symptom Checker -->
+      <div class="sg-card">
+        <h2 style="font-size:1.3rem;margin-bottom:0.35rem;">🩺 Quick Symptom Checker</h2>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">Select symptoms you are experiencing to
+          see matching seasonal conditions.</p>
+        <div id="symptomChips" style="display:flex;flex-wrap:wrap;gap:0.45rem;margin-bottom:1rem;"></div>
+        <div id="symptomResults" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
+      </div>
 
-    <main>
-        <div class="welcome-section">
-    <h2>Welcome to Season Guard!</h2>
-    <p>Your trusted source for information on seasonal illnesses and precautions.</p>
-    <button class="cta-button" onclick="location.href='seasons.html'">Explore Seasons</button>
-</div>
+      <!-- Daily Prevention Checklist -->
+      <div class="sg-card">
+        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:0.35rem;">
+          <h2 style="font-size:1.3rem;">✅ Daily Prevention Tracker</h2>
+          <span class="badge badge-low" id="checklistProgressBadge">0 / 5</span>
+        </div>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">Build daily immunity and hygiene habits.
+          Saved automatically for today.</p>
+        <div
+          style="height:8px;background:var(--bg-surface-alt);border-radius:999px;overflow:hidden;margin-bottom:1rem;">
+          <div id="checklistBar" style="height:100%;width:0%;background:var(--brand-gradient);transition:width 0.3s;">
+          </div>
+        </div>
+        <div id="dailyChecklistItems" style="display:flex;flex-direction:column;gap:0.6rem;"></div>
+      </div>
+    </section>
 
+    <!-- Saved Bookmarks -->
+    <section class="sg-card" id="bookmarksSection">
+      <div class="section-header" style="margin-bottom:0.75rem;">
+        <div>
+          <h2 style="font-size:1.25rem;">★ Saved Conditions</h2>
+          <p>Quick access to diseases you bookmarked across Season Guard.</p>
+        </div>
+      </div>
+      <div id="bookmarksList" class="sg-grid sg-grid-3"></div>
+    </section>
+  </main>
 
+  <div id="sgFooterMount"></div>
 
-    </main>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const data = window.SEASON_GUARD_DATA;
+      const curSeason = window.getCurrentSeasonId();
+      const sInfo = data.seasons[curSeason];
 
-    <footer class="footer">
-        <p>&copy; 2024 Season Guard. All rights reserved.</p>
-    </footer>
+      document.getElementById("heroSeasonPill").textContent = `${sInfo.icon} Current Season: ${sInfo.name} (${sInfo.months})`;
+      document.getElementById("weatherSeasonBadge").textContent = `${sInfo.icon} ${sInfo.name} Season`;
+      document.getElementById("weatherTitle").textContent = `${sInfo.name} Health Focus: ${sInfo.tagline}`;
+      document.getElementById("weatherSummary").textContent = sInfo.description;
+
+      // 1. Season Overview Cards
+      const seasonCardsEl = document.getElementById("seasonOverviewCards");
+      seasonCardsEl.innerHTML = Object.values(data.seasons).map((s) => {
+        const count = data.diseases.filter((d) => d.season === s.id).length;
+        return `
+          <a href="${s.id}.html" class="sg-card" style="display:flex;flex-direction:column;gap:0.6rem;color:inherit;">
+            <div style="display:flex;justify-content:space-between;align-items:center;">
+              <span style="font-size:2rem;">${s.icon}</span>
+              <span class="badge badge-${s.id}">${count} Conditions</span>
+            </div>
+            <h3 style="font-size:1.25rem;">${s.name}</h3>
+            <p style="color:var(--text-secondary);font-size:0.9rem;">${s.description}</p>
+            <span style="color:var(--brand-primary);font-weight:600;font-size:0.88rem;margin-top:auto;">Open ${s.name} Guide →</span>
+          </a>
+        `;
+      }).join("");
+
+      // 2. Quick Symptom Checker
+      const commonSymptoms = ["Fever", "High fever", "Cough", "Sore throat", "Headache", "Chills", "Fatigue", "Diarrhea", "Vomiting", "Skin rash", "Shortness of breath", "Muscle pain"];
+      const selected = new Set();
+      const chipsEl = document.getElementById("symptomChips");
+      const resultsEl = document.getElementById("symptomResults");
+
+      function renderSymptomResults() {
+        if (selected.size === 0) {
+          resultsEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.88rem;">Tap one or more symptoms above to match seasonal illnesses.</p>`;
+          return;
+        }
+        const matches = data.diseases.map((d) => {
+          const hits = d.symptoms.filter((sym) =>
+            [...selected].some((sel) => sym.toLowerCase().includes(sel.toLowerCase()) || sel.toLowerCase().includes(sym.toLowerCase()))
+          );
+          return { disease: d, hits };
+        }).filter((m) => m.hits.length > 0).sort((a, b) => b.hits.length - a.hits.length).slice(0, 4);
+
+        if (matches.length === 0) {
+          resultsEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.88rem;">No direct match. Try asking the AI Health Agent for personalized guidance.</p>`;
+          return;
+        }
+
+        resultsEl.innerHTML = matches.map((m) => `
+          <div style="display:flex;justify-content:space-between;align-items:center;padding:0.65rem 0.85rem;border:1px solid var(--border-color);border-radius:10px;background:var(--bg-surface-alt);">
+            <div>
+              <strong>${m.disease.name}</strong>
+              <div style="font-size:0.78rem;color:var(--text-muted);">Matches: ${m.hits.join(", ")}</div>
+            </div>
+            <button class="btn btn-primary btn-sm" onclick="window.openDiseaseModal('${m.disease.id}')">View</button>
+          </div>
+        `).join("") + `<button class="btn btn-secondary btn-sm" style="margin-top:0.35rem;" onclick="window.openAIAgent('I have ${[...selected].join(", ")}')">🤖 Ask AI Agent About These Symptoms</button>`;
+      }
+
+      chipsEl.innerHTML = commonSymptoms.map((s) => `<button class="chip" data-sym="${s}">${s}</button>`).join("");
+      chipsEl.querySelectorAll(".chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const sym = btn.dataset.sym;
+          if (selected.has(sym)) {
+            selected.delete(sym);
+            btn.classList.remove("active");
+          } else {
+            selected.add(sym);
+            btn.classList.add("active");
+          }
+          renderSymptomResults();
+        });
+      });
+      renderSymptomResults();
+
+      // 3. Daily Prevention Checklist
+      const checklistEl = document.getElementById("dailyChecklistItems");
+      function renderChecklist() {
+        const state = window.getChecklistState();
+        const total = data.dailyChecklist.length;
+        const doneCount = data.dailyChecklist.filter((i) => state[i.id]).length;
+        document.getElementById("checklistProgressBadge").textContent = `${doneCount} / ${total}`;
+        document.getElementById("checklistBar").style.width = `${(doneCount / total) * 100}%`;
+
+        checklistEl.innerHTML = data.dailyChecklist.map((item) => {
+          const checked = Boolean(state[item.id]);
+          return `
+            <label style="display:flex;align-items:center;gap:0.65rem;padding:0.6rem 0.75rem;border:1px solid var(--border-color);border-radius:10px;cursor:pointer;background:var(--bg-surface-alt);">
+              <input type="checkbox" ${checked ? "checked" : ""} data-id="${item.id}" style="width:18px;height:18px;accent-color:var(--brand-primary);">
+              <span style="font-size:0.9rem;${checked ? "text-decoration:line-through;color:var(--text-muted);" : ""}">${item.label}</span>
+            </label>
+          `;
+        }).join("");
+
+        checklistEl.querySelectorAll("input[type='checkbox']").forEach((cb) => {
+          cb.addEventListener("change", () => {
+            window.toggleChecklistItem(cb.dataset.id);
+            renderChecklist();
+          });
+        });
+      }
+      renderChecklist();
+
+      // 4. Bookmarks
+      function renderBookmarks() {
+        const listEl = document.getElementById("bookmarksList");
+        const ids = window.getBookmarks();
+        const saved = data.diseases.filter((d) => ids.includes(d.id));
+        if (saved.length === 0) {
+          listEl.innerHTML = `<p style="color:var(--text-muted);font-size:0.9rem;grid-column:1/-1;">No saved conditions yet. Click the ☆ icon on any disease card to bookmark it.</p>`;
+          return;
+        }
+        listEl.innerHTML = saved.map((d) => `
+          <div style="padding:0.85rem;border:1px solid var(--border-color);border-radius:10px;display:flex;justify-content:space-between;align-items:center;gap:0.5rem;">
+            <div>
+              <span class="badge badge-${d.season}" style="margin-bottom:0.25rem;">${d.season}</span>
+              <div style="font-weight:600;">${d.name}</div>
+            </div>
+            <button class="btn btn-secondary btn-sm" onclick="window.openDiseaseModal('${d.id}')">Open</button>
+          </div>
+        `).join("");
+      }
+      renderBookmarks();
+      document.addEventListener("sg:bookmarksChanged", renderBookmarks);
+
+      // 5. Live Weather Check (Open-Meteo, no API key required)
+      document.getElementById("checkWeatherBtn").addEventListener("click", () => {
+        if (!navigator.geolocation) {
+          window.showToast("Geolocation is not supported by your browser.");
+          return;
+        }
+        const btn = document.getElementById("checkWeatherBtn");
+        btn.textContent = "Checking...";
+        navigator.geolocation.getCurrentPosition(
+          async (pos) => {
+            try {
+              const { latitude, longitude } = pos.coords;
+              const res = await fetch(`https://api.open-meteo.com/v1/forecast?latitude=${latitude}&longitude=${longitude}&current=temperature_2m,relative_humidity_2m,precipitation`);
+              const weather = await res.json();
+              const temp = weather?.current?.temperature_2m;
+              const hum = weather?.current?.relative_humidity_2m;
+              const precip = weather?.current?.precipitation;
+              const badge = document.getElementById("weatherTempBadge");
+              badge.style.display = "inline-flex";
+              badge.textContent = `${temp}°C • ${hum}% Humidity`;
+
+              let advice = "Moderate conditions — maintain standard hydration and hand hygiene.";
+              if (temp >= 32) advice = "High heat detected! Prioritize ORS hydration, SPF 30+ sunscreen, and avoid midday sun.";
+              else if (temp <= 15) advice = "Cool conditions detected! Protect airways in cold air and stay vigilant against flu & colds.";
+              else if (precip > 0 || hum >= 75) advice = "High humidity/rain detected! Guard against mosquito bites, damp skin, and waterborne illness.";
+
+              document.getElementById("weatherSummary").textContent = advice;
+              window.showToast("Local weather risk updated!");
+            } catch {
+              window.showToast("Could not fetch weather data.");
+            } finally {
+              btn.textContent = "📍 Refresh Weather Risk";
+            }
+          },
+          () => {
+            btn.textContent = "📍 Check Local Weather Risk";
+            window.showToast("Location permission denied.");
+          }
+        );
+      });
+    });
+  </script>
 </body>
+
 </html>

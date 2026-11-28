@@ -1,154 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
+
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Seasons - Season Guard</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to right, #e0f7fa, #fff);
-            color: #333;
-        }
-
-        /* Header Styles */
-        .header {
-            background-color: #009688;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 2.5em;
-        }
-
-        /* Navigation Bar Styles */
-        .navbar {
-            background-color: #4caf50;
-            padding: 10px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .navbar li {
-            margin: 0 15px;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.1em;
-            transition: color 0.3s;
-        }
-
-        .navbar a:hover {
-            color: #81c784;
-        }
-
-        /* Main Content Styles */
-        main {
-            padding: 20px;
-        }
-
-        /* Seasons Section */
-        .seasons-section {
-            text-align: center;
-            margin: 30px 0;
-        }
-
-        .season-card {
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            margin: 20px;
-            transition: transform 0.3s, box-shadow 0.3s;
-            display: inline-block;
-            width: 200px;
-            text-decoration: none; /* Remove underline from links */
-        }
-
-        .season-card:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 8px 16px rgba(0, 0, 0, 0.2);
-        }
-
-        .season-card h3 {
-            color: #009688;
-            margin: 0; /* Ensure no default margin */
-        }
-
-        .season-card p {
-            color: #333; /* Set text color for the paragraph */
-            margin: 5px 0; /* Adjust margin for better spacing */
-        }
-
-        /* Remove link color in season card */
-        .season-card a {
-            color: inherit; /* Inherit color from parent */
-            text-decoration: none; /* Remove underline */
-        }
-
-        /* Footer Styles */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #009688;
-            color: white;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Seasons & Disease Explorer — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
+
 <body>
-    <header class="header">
-        <h1>Seasons</h1>
-        <p>Explore the Three Main Seasons</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <nav class="navbar">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="newsfeeds.html">Newsfeeds</a></li>
-            <li><a href="login.html">Logout</a></li>
-        </ul>
-    </nav>
+  <header class="sg-hero">
+    <div class="sg-hero-inner">
+      <h1>Explore All Seasons & Diseases</h1>
+      <p>Browse dedicated guides for Winter, Summer, and Rainy seasons, or search and filter all 27 conditions in one
+        place.</p>
+    </div>
+  </header>
 
-    <main>
-        <div class="seasons-section">
-            <a href="winter.html" target="_blank" class="season-card">
-                <h3>Winter</h3>
-                <p>Winter is characterized by cold weather and snowfall in many regions.</p>
-            </a>
-            <a href="summer.html" target="_blank" class="season-card">
-                <h3>Summer</h3>
-                <p>Summer brings heat and sunshine, perfect for outdoor activities.</p>
-            </a>
-            <a href="rainy.html" target="_blank" class="season-card">
-                <h3>Rainy</h3>
-                <p>The Rainy season is known for heavy rainfall and cooler temperatures.</p>
-            </a>
-        </div>
-    </main>
+  <main class="sg-container">
+    <!-- 3 Season Entry Cards -->
+    <section class="sg-grid sg-grid-3" style="margin-bottom:2.25rem;">
+      <a href="winter.html" class="sg-card" style="color:inherit;border-top:4px solid var(--winter-primary);">
+        <div style="font-size:2rem;margin-bottom:0.4rem;">❄️</div>
+        <h3>Winter Season</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin:0.4rem 0 0.85rem;">Cold weather respiratory
+          illnesses, flu, pneumonia, bronchitis, strep throat, and asthma triggers.</p>
+        <span style="color:var(--winter-primary);font-weight:600;font-size:0.9rem;">Open Winter Guide →</span>
+      </a>
+      <a href="summer.html" class="sg-card" style="color:inherit;border-top:4px solid var(--summer-primary);">
+        <div style="font-size:2rem;margin-bottom:0.4rem;">☀️</div>
+        <h3>Summer Season</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin:0.4rem 0 0.85rem;">Heat exhaustion, sunburn,
+          prickly heat, food poisoning, typhoid, and summer allergies.</p>
+        <span style="color:var(--summer-primary);font-weight:600;font-size:0.9rem;">Open Summer Guide →</span>
+      </a>
+      <a href="rainy.html" class="sg-card" style="color:inherit;border-top:4px solid var(--rainy-primary);">
+        <div style="font-size:2rem;margin-bottom:0.4rem;">🌧️</div>
+        <h3>Rainy (Monsoon) Season</h3>
+        <p style="color:var(--text-secondary);font-size:0.9rem;margin:0.4rem 0 0.85rem;">Dengue, malaria, leptospirosis,
+          cholera, jaundice, fungal infections, and viral fevers.</p>
+        <span style="color:var(--rainy-primary);font-weight:600;font-size:0.9rem;">Open Rainy Guide →</span>
+      </a>
+    </section>
 
-    <footer class="footer">
-        <p>&copy; 2024 Season Guard. All rights reserved.</p>
-    </footer>
+    <!-- Unified Search & Filter -->
+    <div class="section-header">
+      <div>
+        <h2>Complete Seasonal Disease Directory</h2>
+        <p>Filter by season, severity, category, or search by symptom or medication.</p>
+      </div>
+      <span class="badge badge-neutral" id="resultsCount">27 conditions</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input type="search" id="diseaseSearch" class="sg-input"
+          placeholder="Search disease, symptom (e.g. fever, rash), or care...">
+      </div>
+      <select id="seasonFilter" class="sg-select" style="width:auto;min-width:140px;">
+        <option value="all">All Seasons</option>
+        <option value="winter">❄️ Winter</option>
+        <option value="summer">☀️ Summer</option>
+        <option value="rainy">🌧️ Rainy</option>
+      </select>
+      <select id="severityFilter" class="sg-select" style="width:auto;min-width:140px;">
+        <option value="all">All Severities</option>
+        <option value="Low">Low Severity</option>
+        <option value="Moderate">Moderate Severity</option>
+        <option value="High">High Severity</option>
+      </select>
+      <select id="categoryFilter" class="sg-select" style="width:auto;min-width:160px;">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+
+    <div id="diseaseGrid" class="sg-grid sg-grid-3"></div>
+  </main>
+
+  <div id="sgFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/season-page.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initSeasonExplorer({ fixedSeason: null });
+    });
+  </script>
 </body>
+
 </html>

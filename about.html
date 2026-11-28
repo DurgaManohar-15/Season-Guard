@@ -1,130 +1,62 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>About Us - Season Guard</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to right, #e0f7fa, #fff);
-            color: #333;
-        }
-
-        /* Header Styles */
-        .header {
-            background-color: #009688;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 2.5em;
-        }
-
-        /* Navigation Bar Styles */
-        .navbar {
-            background-color: #4caf50;
-            padding: 10px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .navbar li {
-            margin: 0 15px;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.1em;
-            transition: color 0.3s;
-        }
-
-        .navbar a:hover {
-            color: #81c784;
-        }
-
-        /* Main Content Styles */
-        main {
-            padding: 20px;
-            text-align: center;
-        }
-
-        /* About Section Styles */
-        .about-section {
-            margin: 30px 0;
-        }
-
-        .about-section h2 {
-            font-size: 2em;
-            color: #00796b;
-        }
-
-        .about-section p {
-            font-size: 1.2em;
-            max-width: 800px;
-            margin: 0 auto;
-            line-height: 1.5;
-        }
-
-        /* Footer Styles */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #009688;
-            color: white;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>About Us — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <header class="header">
-        <h1>About Season Guard</h1>
-        <p>Protect Yourself from Seasonal Diseases</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <nav class="navbar">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="newsfeeds.html">Newsfeeds</a></li>
-            <li><a href="login.html">Logout</a></li>
-        </ul>
-    </nav>
+  <header class="sg-hero">
+    <div class="sg-hero-inner">
+      <h1>About Season Guard</h1>
+      <p>Empowering individuals and families with actionable, season-aware disease prevention and AI-assisted health guidance.</p>
+    </div>
+  </header>
 
-    <main>
-        <div class="about-section">
-            <h2>About Us</h2>
-            <p>
-                Season Guard is dedicated to providing comprehensive information on seasonal diseases and effective measures to prevent them. Our platform aims to educate users about various health issues that arise during different seasons and offer practical advice on how to stay healthy and safe.
-            </p>
-            <p>
-                Our team consists of health professionals and experts who work tirelessly to ensure that our content is accurate, up-to-date, and easy to understand. We believe that knowledge is power, and our mission is to empower individuals with the information they need to protect themselves and their loved ones from seasonal illnesses.
-            </p>
-            <p>
-                Join us on this journey towards better health and well-being! Together, we can make a difference in combating seasonal diseases.
-            </p>
-        </div>
-    </main>
+  <main class="sg-container">
+    <section class="sg-card" style="margin-bottom:2rem;">
+      <h2 style="font-size:1.5rem;margin-bottom:0.75rem;">Our Mission</h2>
+      <p style="color:var(--text-secondary);margin-bottom:1rem;">
+        Seasonal transitions bring predictable yet preventable health challenges—from winter respiratory infections to summer heat stress and monsoon vector-borne outbreaks. Season Guard unifies structured medical education, interactive symptom matching, daily prevention tracking, and an intelligent AI Health Agent into one accessible platform.
+      </p>
+      <p style="color:var(--text-secondary);">
+        Whether you are preparing a household preparedness kit, checking symptoms, or looking up when to seek urgent medical care, Season Guard helps you act early and stay protected year-round.
+      </p>
+    </section>
 
-    <footer class="footer">
-        <p>&copy; 2024 Season Guard. All rights reserved.</p>
-    </footer>
+    <section class="sg-grid sg-grid-3" style="margin-bottom:2rem;">
+      <div class="sg-card">
+        <div style="font-size:1.8rem;margin-bottom:0.4rem;">📚</div>
+        <h3>27+ Seasonal Conditions</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:0.35rem;">Detailed coverage across Winter, Summer, and Rainy seasons with symptoms, care, prevention, and doctor red flags.</p>
+      </div>
+      <div class="sg-card">
+        <div style="font-size:1.8rem;margin-bottom:0.4rem;">🤖</div>
+        <h3>AI Health Agent</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:0.35rem;">Built-in offline clinical triage engine with emergency red-flag detection, plus optional Gemini Live AI mode.</p>
+      </div>
+      <div class="sg-card">
+        <div style="font-size:1.8rem;margin-bottom:0.4rem;">📍</div>
+        <h3>Weather-Aware Risk</h3>
+        <p style="color:var(--text-secondary);font-size:0.92rem;margin-top:0.35rem;">Optional local weather integration to highlight heat, cold, or high-humidity disease risks in real time.</p>
+      </div>
+    </section>
+
+    <section class="sg-card" style="background:var(--severity-mod-bg);border-color:var(--severity-mod);">
+      <h3 style="margin-bottom:0.35rem;">⚠️ Medical Disclaimer</h3>
+      <p style="font-size:0.92rem;color:var(--text-primary);">
+        Season Guard provides educational health information and preliminary symptom matching only. It does not replace professional medical diagnosis, clinical judgment, or emergency services. Always consult a qualified physician for persistent, severe, or worsening symptoms.
+      </p>
+    </section>
+  </main>
+
+  <div id="sgFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai-agent.js"></script>
 </body>
 </html>

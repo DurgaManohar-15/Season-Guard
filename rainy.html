@@ -1,123 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Rainy Season Diseases</title>
-    <link rel="stylesheet" href="winter.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Rainy Season Diseases — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <header>
-        <h1>Rainy Season Diseases</h1>
-        <p>Information on common rainy season diseases, their symptoms, cures, medications, and preventive measures.</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <section>
-        <h2>Common Rainy Season Diseases</h2>
+  <header class="sg-hero rainy-hero">
+    <div class="sg-hero-inner">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem;">🌧️</div>
+      <h1>Rainy (Monsoon) Health Guide</h1>
+      <p>Prevent mosquito-borne and waterborne diseases including dengue, malaria, leptospirosis, cholera, and fungal infections.</p>
+      <button class="btn btn-secondary" style="background:#fff;color:#312e81;border:none;" onclick="window.openAIAgent('Monsoon mosquito and waterborne disease protection')">🤖 Ask AI About Monsoon Health</button>
+    </div>
+  </header>
 
-        <div class="disease">
-            <h3>Malaria</h3>
-            <h4>Symptoms</h4>
-            <p>High fever, chills, sweating, headache, nausea, and fatigue.</p>
-            <h4>Medication & Cure</h4>
-            <p>Antimalarial drugs prescribed by a doctor.</p>
-            <h4>Prevention</h4>
-            <p>Use mosquito nets, insect repellents, and remove standing water.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Dengue Fever</h3>
-            <h4>Symptoms</h4>
-            <p>High fever, severe headache, joint and muscle pain, rash.</p>
-            <h4>Medication & Cure</h4>
-            <p>Supportive care, hydration, and pain relievers as advised by a doctor.</p>
-            <h4>Prevention</h4>
-            <p>Avoid mosquito bites, remove water storage areas, and use repellents.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Leptospirosis</h3>
-            <h4>Symptoms</h4>
-            <p>Fever, muscle pain, headache, red eyes, abdominal pain, vomiting.</p>
-            <h4>Medication & Cure</h4>
-            <p>Antibiotics and supportive treatment as prescribed.</p>
-            <h4>Prevention</h4>
-            <p>Avoid walking through floodwaters, wear protective footwear.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Cholera</h3>
-            <h4>Symptoms</h4>
-            <p>Severe watery diarrhea, vomiting, dehydration, leg cramps.</p>
-            <h4>Medication & Cure</h4>
-            <p>Oral rehydration solution (ORS) and antibiotics in severe cases.</p>
-            <h4>Prevention</h4>
-            <p>Drink safe water, maintain food hygiene, and wash hands regularly.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Jaundice</h3>
-            <h4>Symptoms</h4>
-            <p>Yellowing of skin and eyes, fatigue, dark urine, nausea.</p>
-            <h4>Medication & Cure</h4>
-            <p>Rest, hydration, and medications as recommended by a healthcare provider.</p>
-            <h4>Prevention</h4>
-            <p>Avoid contaminated water and maintain hygiene.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Viral Fever</h3>
-            <h4>Symptoms</h4>
-            <p>Fever, body aches, fatigue, chills, runny nose, cough.</p>
-            <h4>Medication & Cure</h4>
-            <p>Rest, hydration, and over-the-counter medications for fever and pain.</p>
-            <h4>Prevention</h4>
-            <p>Avoid crowded places, practice good hygiene, and stay hydrated.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Cold and Flu</h3>
-            <h4>Symptoms</h4>
-            <p>Runny nose, sore throat, fever, body aches, and cough.</p>
-            <h4>Medication & Cure</h4>
-            <p>Rest, fluids, over-the-counter cold remedies.</p>
-            <h4>Prevention</h4>
-            <p>Maintain hygiene, avoid close contact with infected individuals.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Typhoid</h3>
-            <h4>Symptoms</h4>
-            <p>High fever, weakness, stomach pain, headache, diarrhea or constipation.</p>
-            <h4>Medication & Cure</h4>
-            <p>Antibiotics as prescribed by a doctor.</p>
-            <h4>Prevention</h4>
-            <p>Ensure clean drinking water and food hygiene.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Fungal Infections</h3>
-            <h4>Symptoms</h4>
-            <p>Itchy red patches, peeling skin, rashes, and sometimes blisters.</p>
-            <h4>Medication & Cure</h4>
-            <p>Antifungal creams or medications as advised by a doctor.</p>
-            <h4>Prevention</h4>
-            <p>Keep skin dry, wear breathable clothing, avoid sharing personal items.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Stomach Infections</h3>
-            <h4>Symptoms</h4>
-            <p>Abdominal pain, diarrhea, vomiting, fever, dehydration.</p>
-            <h4>Medication & Cure</h4>
-            <p>Hydration, rest, and prescribed antibiotics if necessary.</p>
-            <h4>Prevention</h4>
-            <p>Drink clean water, eat well-cooked food, and maintain hand hygiene.</p>
-        </div>
+  <main class="sg-container">
+    <section class="sg-card" style="margin-bottom:1.75rem;border-left:4px solid var(--rainy-primary);">
+      <h2 style="font-size:1.2rem;margin-bottom:0.6rem;">🧳 Monsoon Preparedness Kit</h2>
+      <ul id="seasonKitList" style="list-style:none;color:var(--text-secondary);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.4rem;"></ul>
     </section>
 
-    <footer>
-        <p>&copy; SEASON GUARD - Health Guide for Rainy Season</p>
-    </footer>
+    <div class="section-header">
+      <div>
+        <h2>Rainy Season Conditions</h2>
+        <p>Search or filter monsoon illnesses, symptoms, and emergency warning signs.</p>
+      </div>
+      <span class="badge badge-rainy" id="resultsCount">10 conditions</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input type="search" id="diseaseSearch" class="sg-input" placeholder="Search rainy season diseases or symptoms...">
+      </div>
+      <select id="severityFilter" class="sg-select" style="width:auto;min-width:140px;">
+        <option value="all">All Severities</option>
+        <option value="Low">Low Severity</option>
+        <option value="Moderate">Moderate Severity</option>
+        <option value="High">High Severity</option>
+      </select>
+      <select id="categoryFilter" class="sg-select" style="width:auto;min-width:160px;">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+
+    <div id="diseaseGrid" class="sg-grid sg-grid-3"></div>
+  </main>
+
+  <div id="sgFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/season-page.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initSeasonExplorer({ fixedSeason: "rainy" });
+    });
+  </script>
 </body>
 </html>

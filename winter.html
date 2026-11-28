@@ -1,89 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Winter Season Diseases</title>
-    <link rel="stylesheet" href="winter.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Winter Season Diseases — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <header>
-        <h1>Winter Season Diseases</h1>
-        <p>Information on common winter diseases, their symptoms, cures, medications, and prevention tips.</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <section class="disease">
-        <h2>Common Cold</h2>
-        <h3>Symptoms</h3>
-        <p>Runny nose, sore throat, cough, congestion, slight body aches, mild headache.</p>
-        <h3>Medication & Cure</h3>
-        <p>OTC medications like antihistamines and decongestants; rest, hydration, and warm liquids.</p>
-        <h3>Prevention</h3>
-        <p>Wash hands frequently, avoid close contact with sick people, strengthen immunity.</p>
+  <header class="sg-hero winter-hero">
+    <div class="sg-hero-inner">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem;">❄️</div>
+      <h1>Winter Season Health Guide</h1>
+      <p>Protect against cold-weather respiratory infections, influenza, pneumonia, and asthma flare-ups.</p>
+      <button class="btn btn-secondary" style="background:#fff;color:#0369a1;border:none;" onclick="window.openAIAgent('Winter precautions and kit')">🤖 Ask AI About Winter Health</button>
+    </div>
+  </header>
+
+  <main class="sg-container">
+    <section class="sg-card" style="margin-bottom:1.75rem;border-left:4px solid var(--winter-primary);">
+      <h2 style="font-size:1.2rem;margin-bottom:0.6rem;">🧳 Winter Preparedness Kit</h2>
+      <ul id="seasonKitList" style="list-style:none;color:var(--text-secondary);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.4rem;"></ul>
     </section>
 
-    <section class="disease">
-        <h2>Influenza (Flu)</h2>
-        <h3>Symptoms</h3>
-        <p>Fever, chills, muscle aches, cough, congestion, runny nose, fatigue.</p>
-        <h3>Medication & Cure</h3>
-        <p>Antiviral medications if prescribed; rest, fluids, and pain relievers for comfort.</p>
-        <h3>Prevention</h3>
-        <p>Annual flu vaccination, hygiene practices, staying warm, avoiding crowded places.</p>
-    </section>
+    <div class="section-header">
+      <div>
+        <h2>Winter Conditions</h2>
+        <p>Search or filter winter illnesses, symptoms, medications, and red-flag signs.</p>
+      </div>
+      <span class="badge badge-winter" id="resultsCount">7 conditions</span>
+    </div>
 
-    <section class="disease">
-        <h2>Pneumonia</h2>
-        <h3>Symptoms</h3>
-        <p>Chest pain, cough, fever, chills, difficulty breathing, fatigue.</p>
-        <h3>Medication & Cure</h3>
-        <p>Antibiotics for bacterial pneumonia, antivirals for viral causes; supportive care.</p>
-        <h3>Prevention</h3>
-        <p>Vaccination, good hygiene, avoiding smoke, and maintaining overall health.</p>
-    </section>
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input type="search" id="diseaseSearch" class="sg-input" placeholder="Search winter diseases or symptoms...">
+      </div>
+      <select id="severityFilter" class="sg-select" style="width:auto;min-width:140px;">
+        <option value="all">All Severities</option>
+        <option value="Low">Low Severity</option>
+        <option value="Moderate">Moderate Severity</option>
+        <option value="High">High Severity</option>
+      </select>
+      <select id="categoryFilter" class="sg-select" style="width:auto;min-width:160px;">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
 
-    <section class="disease">
-        <h2>Bronchitis</h2>
-        <h3>Symptoms</h3>
-        <p>Persistent cough, mucus production, fatigue, shortness of breath, slight fever, and chills.</p>
-        <h3>Medication & Cure</h3>
-        <p>Cough suppressants, bronchodilators, rest, and fluids; antibiotics if bacterial.</p>
-        <h3>Prevention</h3>
-        <p>Avoid smoke, wash hands regularly, use a humidifier, and protect against colds and flu.</p>
-    </section>
+    <div id="diseaseGrid" class="sg-grid sg-grid-3"></div>
+  </main>
 
-    <section class="disease">
-        <h2>Strep Throat</h2>
-        <h3>Symptoms</h3>
-        <p>Sore throat, difficulty swallowing, swollen tonsils, fever, and red spots in the mouth.</p>
-        <h3>Medication & Cure</h3>
-        <p>Antibiotics if bacterial, warm liquids, and pain relievers.</p>
-        <h3>Prevention</h3>
-        <p>Avoid close contact with infected people, wash hands frequently, and avoid sharing utensils.</p>
-    </section>
+  <div id="sgFooterMount"></div>
 
-    <section class="disease">
-        <h2>Norovirus</h2>
-        <h3>Symptoms</h3>
-        <p>Nausea, vomiting, diarrhea, stomach pain, and fever.</p>
-        <h3>Medication & Cure</h3>
-        <p>Hydration with fluids and electrolytes; no specific medication as it typically resolves on its own.</p>
-        <h3>Prevention</h3>
-        <p>Wash hands often, disinfect surfaces, avoid contaminated food and water.</p>
-    </section>
-
-    <section class="disease">
-        <h2>Asthma Exacerbation</h2>
-        <h3>Symptoms</h3>
-        <p>Shortness of breath, wheezing, coughing, and chest tightness.</p>
-        <h3>Medication & Cure</h3>
-        <p>Inhalers, corticosteroids, and bronchodilators as prescribed by a doctor.</p>
-        <h3>Prevention</h3>
-        <p>Avoid cold air exposure, wear a scarf over the nose and mouth, and avoid allergens and smoke.</p>
-    </section>
-
-    <footer>
-        <p>&copy; SEASON GUARD - Winter Health Guide</p>
-    </footer>
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/season-page.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initSeasonExplorer({ fixedSeason: "winter" });
+    });
+  </script>
 </body>
 </html>

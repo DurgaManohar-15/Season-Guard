@@ -1,123 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Summer Season Diseases</title>
-    <link rel="stylesheet" href="winter.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Summer Season Diseases — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <header>
-        <h1>Summer Season Diseases</h1>
-        <p>A comprehensive guide on common summer season diseases, their symptoms, cures, medications, and preventive measures.</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <section>
-        <h2>Common Summer Season Diseases</h2>
+  <header class="sg-hero summer-hero">
+    <div class="sg-hero-inner">
+      <div style="font-size:2.5rem;margin-bottom:0.5rem;">☀️</div>
+      <h1>Summer Season Health Guide</h1>
+      <p>Stay safe from heat exhaustion, sunburn, food poisoning, typhoid, and summer skin conditions.</p>
+      <button class="btn btn-secondary" style="background:#fff;color:#b45309;border:none;" onclick="window.openAIAgent('Summer heat exhaustion care and prevention')">🤖 Ask AI About Summer Health</button>
+    </div>
+  </header>
 
-        <div class="disease">
-            <h3>Chickenpox</h3>
-            <h4>Symptoms</h4>
-            <p>Itchy red spots, fever, fatigue, loss of appetite, headache.</p>
-            <h4>Medication & Cure</h4>
-            <p>Rest, calamine lotion, cool baths, antiviral medications if severe.</p>
-            <h4>Prevention</h4>
-            <p>Vaccination, avoid close contact with infected individuals.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Sunburn</h3>
-            <h4>Symptoms</h4>
-            <p>Red, painful skin, swelling, blistering, peeling.</p>
-            <h4>Medication & Cure</h4>
-            <p>Aloe vera gel, cool compresses, moisturizers, and pain relievers.</p>
-            <h4>Prevention</h4>
-            <p>Apply sunscreen, avoid peak sun hours, wear protective clothing.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Typhoid Fever</h3>
-            <h4>Symptoms</h4>
-            <p>High fever, stomach pain, fatigue, diarrhea or constipation, headache.</p>
-            <h4>Medication & Cure</h4>
-            <p>Antibiotics, hydration, and medical care.</p>
-            <h4>Prevention</h4>
-            <p>Drink safe water, practice good hygiene, avoid raw food in contaminated areas.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Prickly Heat</h3>
-            <h4>Symptoms</h4>
-            <p>Red, itchy skin with small blisters, usually in areas prone to sweating.</p>
-            <h4>Medication & Cure</h4>
-            <p>Cool showers, loose clothing, anti-itch creams.</p>
-            <h4>Prevention</h4>
-            <p>Stay cool, wear breathable fabrics, avoid excessive sweating.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Food Poisoning</h3>
-            <h4>Symptoms</h4>
-            <p>Stomach cramps, nausea, vomiting, diarrhea, and fever.</p>
-            <h4>Medication & Cure</h4>
-            <p>Rest, hydration, and sometimes antibiotics if necessary.</p>
-            <h4>Prevention</h4>
-            <p>Keep food refrigerated, avoid undercooked foods, and maintain hand hygiene.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Heat Rash</h3>
-            <h4>Symptoms</h4>
-            <p>Red bumps on skin, itching, or prickling sensation.</p>
-            <h4>Medication & Cure</h4>
-            <p>Keep skin cool, apply talcum powder, and wear loose clothing.</p>
-            <h4>Prevention</h4>
-            <p>Stay in a cool, dry place, avoid excessive sweating, and wear light clothing.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Acute Gastroenteritis</h3>
-            <h4>Symptoms</h4>
-            <p>Severe stomach pain, diarrhea, vomiting, dehydration.</p>
-            <h4>Medication & Cure</h4>
-            <p>Hydration, oral rehydration solution (ORS), and in severe cases, antibiotics.</p>
-            <h4>Prevention</h4>
-            <p>Ensure clean drinking water, maintain food hygiene, and avoid street food.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Conjunctivitis (Pink Eye)</h3>
-            <h4>Symptoms</h4>
-            <p>Redness in the eye, itching, discharge, watery eyes.</p>
-            <h4>Medication & Cure</h4>
-            <p>Eye drops, cold compresses, and in severe cases, antibiotic drops.</p>
-            <h4>Prevention</h4>
-            <p>Avoid touching the eyes, maintain hand hygiene, and avoid sharing personal items.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Heat Exhaustion</h3>
-            <h4>Symptoms</h4>
-            <p>Heavy sweating, weakness, dizziness, nausea, muscle cramps.</p>
-            <h4>Medication & Cure</h4>
-            <p>Rest in a cool place, hydration, cool compresses, and electrolyte-rich drinks.</p>
-            <h4>Prevention</h4>
-            <p>Stay hydrated, avoid overexertion, and take breaks in shaded areas during high temperatures.</p>
-        </div>
-
-        <div class="disease">
-            <h3>Allergic Reactions</h3>
-            <h4>Symptoms</h4>
-            <p>Sneezing, runny nose, itchy eyes, skin rash, or swelling.</p>
-            <h4>Medication & Cure</h4>
-            <p>Antihistamines, nasal sprays, and avoid exposure to allergens.</p>
-            <h4>Prevention</h4>
-            <p>Identify and avoid allergens, keep indoor air clean, and practice good hygiene.</p>
-        </div>
+  <main class="sg-container">
+    <section class="sg-card" style="margin-bottom:1.75rem;border-left:4px solid var(--summer-primary);">
+      <h2 style="font-size:1.2rem;margin-bottom:0.6rem;">🧳 Summer Preparedness Kit</h2>
+      <ul id="seasonKitList" style="list-style:none;color:var(--text-secondary);display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:0.4rem;"></ul>
     </section>
 
-    <footer>
-        <p>&copy; SEASON GUARD - Health Guide for Summer Season</p>
-    </footer>
+    <div class="section-header">
+      <div>
+        <h2>Summer Conditions</h2>
+        <p>Search or filter summer illnesses, hydration guidance, and preventive care.</p>
+      </div>
+      <span class="badge badge-summer" id="resultsCount">10 conditions</span>
+    </div>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input type="search" id="diseaseSearch" class="sg-input" placeholder="Search summer diseases or symptoms...">
+      </div>
+      <select id="severityFilter" class="sg-select" style="width:auto;min-width:140px;">
+        <option value="all">All Severities</option>
+        <option value="Low">Low Severity</option>
+        <option value="Moderate">Moderate Severity</option>
+        <option value="High">High Severity</option>
+      </select>
+      <select id="categoryFilter" class="sg-select" style="width:auto;min-width:160px;">
+        <option value="all">All Categories</option>
+      </select>
+    </div>
+
+    <div id="diseaseGrid" class="sg-grid sg-grid-3"></div>
+  </main>
+
+  <div id="sgFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/season-page.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      window.initSeasonExplorer({ fixedSeason: "summer" });
+    });
+  </script>
 </body>
 </html>

@@ -1,115 +1,107 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Season Guard - Newsfeeds</title>
-    <style>
-        /* General Styles */
-        body {
-            font-family: Arial, sans-serif;
-            margin: 0;
-            padding: 0;
-            background: linear-gradient(to right, #e0f7fa, #fff);
-            color: #333;
-        }
-
-        /* Header Styles */
-        .header {
-            background-color: #009688;
-            color: white;
-            text-align: center;
-            padding: 50px 20px;
-        }
-
-        .header h1 {
-            margin: 0;
-            font-size: 2.5em;
-        }
-
-        /* Navigation Bar Styles */
-        .navbar {
-            background-color: #4caf50;
-            padding: 10px 0;
-            position: sticky;
-            top: 0;
-            z-index: 1000;
-        }
-
-        .navbar ul {
-            list-style: none;
-            padding: 0;
-            display: flex;
-            justify-content: center;
-        }
-
-        .navbar li {
-            margin: 0 15px;
-        }
-
-        .navbar a {
-            color: white;
-            text-decoration: none;
-            font-size: 1.1em;
-            transition: color 0.3s;
-        }
-
-        .navbar a:hover {
-            color: #81c784;
-        }
-
-        /* Main Content Styles */
-        main {
-            padding: 20px;
-            text-align: center;
-        }
-
-        /* Info Section Styles */
-        .info-section {
-            background-color: white;
-            border-radius: 10px;
-            box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
-            padding: 20px;
-            margin: 20px auto;
-            max-width: 600px;
-        }
-
-        /* Footer Styles */
-        .footer {
-            text-align: center;
-            padding: 20px;
-            background-color: #009688;
-            color: white;
-            position: relative;
-            bottom: 0;
-            width: 100%;
-        }
-    </style>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Health Advisories & Newsfeeds — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <header class="header">
-        <h1>Latest Newsfeeds</h1>
-        <p>Stay updated with the latest information on seasonal diseases.</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <nav class="navbar">
-        <ul>
-            <li><a href="index.html">Home</a></li>
-            <li><a href="about.html">About Us</a></li>
-            <li><a href="contact.html">Contact Us</a></li>
-            <li><a href="seasons.html">Seasons</a></li>
-            <li><a href="login.html">Logout</a></li>
-        </ul>
-    </nav>
+  <header class="sg-hero">
+    <div class="sg-hero-inner">
+      <h1>Health Advisories & Newsfeeds</h1>
+      <p>Stay informed with seasonal outbreak alerts, public health bulletins, and official disease control portals.</p>
+    </div>
+  </header>
 
-    <main>
-        <div class="info-section">
-            <p>Stay informed about the latest health updates and disease outbreaks by checking the <a href="https://ncdc.mohfw.gov.in/" target="_blank" style="color: #009688; text-decoration: none;">National Center Of Diseases Control website</a>.</p>
-        </div>
-    </main>
+  <main class="sg-container">
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input type="search" id="advisorySearch" class="sg-input" placeholder="Search advisories, tips, or health agencies...">
+      </div>
+      <div style="display:flex;gap:0.4rem;flex-wrap:wrap;" id="advisorySeasonChips">
+        <button class="chip active" data-season="all">All</button>
+        <button class="chip" data-season="winter">❄️ Winter</button>
+        <button class="chip" data-season="summer">☀️ Summer</button>
+        <button class="chip" data-season="rainy">🌧️ Rainy</button>
+      </div>
+    </div>
 
-    <footer class="footer">
-        <p>&copy; 2024 Season Guard. All rights reserved.</p>
-    </footer>
+    <section class="sg-grid sg-grid-2" id="advisoriesGrid" style="margin-bottom:2.25rem;"></section>
+
+    <section class="sg-card">
+      <h2 style="font-size:1.3rem;margin-bottom:0.35rem;">🌐 Official Public Health Portals</h2>
+      <p style="color:var(--text-muted);font-size:0.9rem;margin-bottom:1rem;">Verify regional outbreaks, vaccination schedules, and clinical advisories directly from official sources.</p>
+      <div class="sg-grid sg-grid-3">
+        <a href="https://ncdc.mohfw.gov.in/" target="_blank" rel="noopener" class="sg-card" style="color:inherit;background:var(--bg-surface-alt);">
+          <strong>National Centre for Disease Control (NCDC)</strong>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.3rem;">Official Indian surveillance alerts, seasonal bulletins, and outbreak guidelines.</p>
+        </a>
+        <a href="https://www.who.int/emergencies/disease-outbreak-news" target="_blank" rel="noopener" class="sg-card" style="color:inherit;background:var(--bg-surface-alt);">
+          <strong>World Health Organization (WHO)</strong>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.3rem;">Global Disease Outbreak News and seasonal preparedness protocols.</p>
+        </a>
+        <a href="https://www.cdc.gov/" target="_blank" rel="noopener" class="sg-card" style="color:inherit;background:var(--bg-surface-alt);">
+          <strong>Centers for Disease Control (CDC)</strong>
+          <p style="font-size:0.85rem;color:var(--text-secondary);margin-top:0.3rem;">Evidence-based prevention guides for flu, heat safety, and vector-borne illnesses.</p>
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <div id="sgFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="js/ai-agent.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+      const advisories = window.SEASON_GUARD_DATA.advisories;
+      const grid = document.getElementById("advisoriesGrid");
+      const search = document.getElementById("advisorySearch");
+      let activeSeason = "all";
+
+      function render() {
+        const q = (search.value || "").trim().toLowerCase();
+        const items = advisories.filter((a) => {
+          if (activeSeason !== "all" && a.season !== activeSeason && a.season !== "all") return false;
+          if (q && !`${a.title} ${a.summary} ${a.source}`.toLowerCase().includes(q)) return false;
+          return true;
+        });
+
+        grid.innerHTML = items.map((a) => {
+          const levelBadge = a.level === "Alert" ? "badge-high" : a.level === "Advisory" ? "badge-moderate" : "badge-low";
+          return `
+            <article class="sg-card" style="display:flex;flex-direction:column;gap:0.75rem;">
+              <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:0.4rem;">
+                <span class="badge ${levelBadge}">${a.level}</span>
+                <span style="font-size:0.8rem;color:var(--text-muted);">${a.source} • ${a.date}</span>
+              </div>
+              <h3 style="font-size:1.15rem;">${a.title}</h3>
+              <p style="color:var(--text-secondary);font-size:0.92rem;">${a.summary}</p>
+              <div style="margin-top:auto;display:flex;gap:0.5rem;flex-wrap:wrap;">
+                <a href="${a.url}" target="_blank" rel="noopener" class="btn btn-secondary btn-sm">Read Official Source ↗</a>
+                <button class="btn btn-primary btn-sm" onclick="window.openAIAgent('Explain this advisory: ${a.title.replace(/'/g, "\\'")}')">🤖 Ask AI</button>
+              </div>
+            </article>
+          `;
+        }).join("");
+      }
+
+      document.querySelectorAll("#advisorySeasonChips .chip").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("#advisorySeasonChips .chip").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          activeSeason = btn.dataset.season;
+          render();
+        });
+      });
+
+      search.addEventListener("input", render);
+      render();
+    });
+  </script>
 </body>
 </html>

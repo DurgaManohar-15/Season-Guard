@@ -1,114 +1,65 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Season Guard - Login</title>
-    <link rel="stylesheet" href="styles.css">
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Sign In — Season Guard</title>
+  <link rel="stylesheet" href="css/theme.css">
 </head>
 <body>
-    <header class="header">
-        <h1>Season Guard</h1>
-        <p>Protect Yourself from Seasonal Diseases</p>
-    </header>
+  <div id="sgNavbarMount"></div>
 
-    <div class="form-container" id="formContainer">
-        <div class="form-toggle">
-            <button id="loginBtn" onclick="toggleForms('login')">Login</button>
-            <button id="signupBtn" onclick="toggleForms('signup')">Sign Up</button>
+  <main class="sg-container" style="display:grid;place-items:center;">
+    <div class="sg-card" style="max-width:430px;width:100%;padding:2rem;">
+      <div style="text-align:center;margin-bottom:1.25rem;">
+        <div class="sg-brand-icon" style="margin:0 auto 0.75rem;width:48px;height:48px;font-size:1.5rem;">🛡️</div>
+        <h1 style="font-size:1.5rem;">Welcome to Season Guard</h1>
+        <p style="color:var(--text-muted);font-size:0.9rem;margin-top:0.25rem;">Sign in to personalize your health dashboard, bookmarks, and AI assistant.</p>
+      </div>
+
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-bottom:1.25rem;background:var(--bg-surface-alt);padding:0.3rem;border-radius:10px;border:1px solid var(--border-color);">
+        <button type="button" id="loginBtn" class="chip active" style="justify-content:center;border:none;" onclick="toggleForms('login')">Login</button>
+        <button type="button" id="signupBtn" class="chip" style="justify-content:center;border:none;" onclick="toggleForms('signup')">Sign Up</button>
+      </div>
+
+      <!-- Login Form -->
+      <form id="loginForm" style="display:flex;flex-direction:column;gap:0.85rem;">
+        <div>
+          <label for="loginEmail" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:0.3rem;">Email</label>
+          <input type="email" id="loginEmail" class="sg-input" placeholder="user1@example.com" required>
         </div>
+        <div>
+          <label for="loginPassword" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:0.3rem;">Password</label>
+          <input type="password" id="loginPassword" class="sg-input" placeholder="Enter password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Sign In</button>
+        <button type="button" class="btn btn-secondary" style="width:100%;" onclick="demoLogin()">⚡ One-Click Demo User Login</button>
+      </form>
 
-        <!-- Login Form -->
-        <form id="loginForm" class="form">
-            <h2>Login</h2>
-            <label for="loginEmail">Email:</label>
-            <input type="email" id="loginEmail" name="email" required>
-
-            <label for="loginPassword">Password:</label>
-            <input type="password" id="loginPassword" name="password" required>
-
-            <button type="submit">Login</button>
-        </form>
-
-        <!-- Sign-Up Form -->
-        <form id="signupForm" class="form" style="display: none;">
-            <h2>Sign Up</h2>
-            <label for="signupEmail">Email:</label>
-            <input type="email" id="signupEmail" name="email" required>
-
-            <label for="signupUsername">Username:</label>
-            <input type="text" id="signupUsername" name="username" required>
-
-            <label for="signupPassword">Password:</label>
-            <input type="password" id="signupPassword" name="password" required>
-
-            <button type="submit">Sign Up</button>
-        </form>
+      <!-- Sign-Up Form -->
+      <form id="signupForm" style="display:none;flex-direction:column;gap:0.85rem;">
+        <div>
+          <label for="signupEmail" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:0.3rem;">Email</label>
+          <input type="email" id="signupEmail" class="sg-input" placeholder="you@example.com" required>
+        </div>
+        <div>
+          <label for="signupUsername" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:0.3rem;">Username</label>
+          <input type="text" id="signupUsername" class="sg-input" placeholder="Choose a display name" required>
+        </div>
+        <div>
+          <label for="signupPassword" style="display:block;font-weight:600;font-size:0.86rem;margin-bottom:0.3rem;">Password (min 6 chars)</label>
+          <input type="password" id="signupPassword" class="sg-input" placeholder="Create a password" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;">Create Account</button>
+      </form>
     </div>
+  </main>
 
-    <script>
-        // Toggle between Login and Signup forms
-        function toggleForms(formType) {
-            const loginForm = document.getElementById('loginForm');
-            const signupForm = document.getElementById('signupForm');
-    
-            if (formType === 'login') {
-                loginForm.style.display = 'block';
-                signupForm.style.display = 'none';
-            } else {
-                loginForm.style.display = 'none';
-                signupForm.style.display = 'block';
-            }
-        }
-    
-        // Handle Signup
-        document.getElementById('signupForm')?.addEventListener('submit', function (e) {
-            e.preventDefault();
-    
-            const email = document.getElementById('signupEmail').value.trim();
-            const username = document.getElementById('signupUsername').value.trim();
-            const password = document.getElementById('signupPassword').value;
-    
-            // Fetch existing users or initialize an empty array
-            const users = JSON.parse(localStorage.getItem('users')) || [];
-    
-            // Check if the email is already registered
-            if (users.some(user => user.email === email)) {
-                alert("Email already registered. Please use a different email.");
-                return;
-            }
-    
-            // Add the new user to the users array
-            users.push({ email, username, password });
-    
-            // Update localStorage
-            localStorage.setItem('users', JSON.stringify(users));
-    
-            alert("Signup successful! Please log in.");
-            toggleForms('login'); // Show login form after successful signup
-        });
-    
-        // Handle Login
-        document.getElementById('loginForm')?.addEventListener('submit', function (e) {
-            e.preventDefault();
-    
-            const email = document.getElementById('loginEmail').value.trim();
-            const password = document.getElementById('loginPassword').value;
-    
-            // Fetch users from localStorage
-            const users = JSON.parse(localStorage.getItem('users')) || [];
-    
-            // Check if the entered credentials match any user
-            const user = users.find(user => user.email === email && user.password === password);
-    
-            if (user) {
-                alert("Login successful!");
-                window.location.href = "index.html"; // Redirect to index.html
-            } else {
-                alert("Invalid email or password. Please try again.");
-            }
-        });
-    </script>
-    
+  <div id="sgFooterMount"></div>
+
+  <script src="js/data.js"></script>
+  <script src="js/app.js"></script>
+  <script src="auth.js"></script>
+  <script src="js/ai-agent.js"></script>
 </body>
 </html>
