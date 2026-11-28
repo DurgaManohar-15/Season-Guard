@@ -134,9 +134,23 @@
     );
   }
 
+  let serverProxyActive = false;
+
+  async function checkServerProxy() {
+    try {
+      const res = await fetch("/api/ai-status");
+      if (res.ok) {
+        const data = await res.json();
+        serverProxyActive = Boolean(data?.configured);
+      }
+    } catch {
+      serverProxyActive = false;
+    }
+  }
+
   async function callGeminiIfConfigured(userText, history) {
     const apiKey = localStorage.getItem(API_KEY_STORAGE);
-    if (!apiKey) return null;
+    if (!serverProxyActive && !apiKey) return null;
 
     const currentSeason = window.getCurrentSeasonId ? window.getCurrentSeasonId() : "winter";
     const diseaseNames = window.SEASON_GUARD_DATA.diseases.map((d) => `${d.name} (${d.season})`).join(", ");
@@ -154,6 +168,22 @@
       })),
       { role: "user", parts: [{ text: userText }] }
     ];
+
+    if (serverProxyActive) {
+      try {
+        const res = await fetch("/api/ai", {
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ systemPrompt, contents })
+        });
+        if (res.ok) {
+          const json = await res.json();
+          if (json?.reply) return json.reply;
+        }
+      } catch {}
+    }
+
+    if (!apiKey) return null;
 
     try {
       const res = await fetch(
@@ -236,7 +266,11 @@
 
     function updateModeLabel() {
       const hasKey = Boolean(localStorage.getItem(API_KEY_STORAGE));
-      modeLabel.textContent = hasKey ? "Gemini Live AI + Local Triage" : "Smart Triage Engine • Offline Ready";
+      if (serverProxyActive) {
+        modeLabel.textContent = "Gemini Live AI • Server Connected";
+      } else {
+        modeLabel.textContent = hasKey ? "Gemini Live AI + Local Triage" : "Smart Triage Engine • Offline Ready";
+      }
       if (hasKey && keyInput) keyInput.value = localStorage.getItem(API_KEY_STORAGE);
     }
 
@@ -354,6 +388,7 @@
     };
 
     updateModeLabel();
+    checkServerProxy().then(updateModeLabel);
     renderMessages();
   }
 
